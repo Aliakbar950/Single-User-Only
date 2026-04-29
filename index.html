@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>WhatsApp - Zara ✨</title>
+    <title>WhatsApp</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -15,16 +15,18 @@
             --wa-green: #00a884;
             --wa-light-green: #dcf8c6;
             --wa-chat-bg: #e5ddd5;
+            --wa-dark-teal: #128c7e;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
-        html, body {
-            height: 100%;
-            margin: 0;
-            background-color: #000;
+        body {
+            background-color: #111;
             font-family: 'Inter', sans-serif;
+            height: 100vh;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
         }
 
         #app {
@@ -33,34 +35,98 @@
             height: 100vh;
             width: 100%;
             max-width: 500px;
-            margin: 0 auto;
-            background-color: var(--wa-chat-bg);
+            background-color: white;
             position: relative;
         }
 
-        .header-fixed {
-            flex-shrink: 0;
-            z-index: 50;
-        }
-
         .status-bar {
-            height: 24px;
+            height: 26px;
             background-color: var(--wa-teal);
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 16px;
             color: white;
-            font-size: 12px;
+            font-size: 13px;
+            flex-shrink: 0;
+            z-index: 100;
         }
 
-        header {
+        .home-header {
             background-color: var(--wa-teal);
             color: white;
-            padding: 10px 12px;
+            padding: 12px 16px 8px 16px;
+            flex-shrink: 0;
+        }
+
+        .tab-bar {
+            background-color: var(--wa-teal);
+            color: rgba(255,255,255,0.7);
             display: flex;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 0;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: white;
+            border-bottom: 3px solid white;
+        }
+
+        .contact-list {
+            flex: 1;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .contact-item {
+            display: flex;
+            padding: 12px 16px;
             align-items: center;
-            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+        }
+
+        .contact-item:active { background-color: #f5f5f5; }
+
+        .contact-dp {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .bubble {
+            max-width: 85%;
+            padding: 6px 10px 4px 10px;
+            position: relative;
+            font-size: 15.5px;
+            line-height: 1.4;
+            box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+            margin-bottom: 4px;
+        }
+
+        .bubble-model {
+            background-color: white;
+            border-radius: 0 8px 8px 8px;
+            align-self: flex-start;
+            margin-left: 8px;
+        }
+
+        .bubble-user {
+            background-color: var(--wa-light-green);
+            border-radius: 8px 0 8px 8px;
+            align-self: flex-end;
+            margin-right: 8px;
         }
 
         .chat-bg {
@@ -70,53 +136,20 @@
             background-repeat: repeat;
             overflow-y: auto;
             padding: 12px;
-            padding-bottom: 110px; /* Space for footer */
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-
-        .message-row { display: flex; margin-bottom: 4px; width: 100%; }
-        .row-user { justify-content: flex-end; }
-        .row-model { justify-content: flex-start; }
-
-        .bubble {
-            max-width: 85%;
-            padding: 6px 10px 4px 10px;
-            position: relative;
-            font-size: 15px;
-            line-height: 1.4;
-            box-shadow: 0 1px 0.5px rgba(0,0,0,0.1);
-        }
-
-        .bubble-user { background-color: var(--wa-light-green); border-radius: 8px 0 8px 8px; }
-        .bubble-model { background-color: white; border-radius: 0 8px 8px 8px; }
-
-        .time-stamp {
-            font-size: 10px;
-            color: #667781;
-            margin-top: 2px;
             display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 2px;
+            flex-direction: column;
+            padding-bottom: 150px;
         }
 
         .input-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            max-width: 500px;
-            margin: 0 auto;
-            background: transparent;
-            padding: 8px;
+            position: absolute;
+            bottom: 70px;
+            width: 100%;
+            padding: 0 12px; 
             display: flex;
-            align-items: center; /* Aligned center vertically */
+            align-items: center;
             gap: 8px;
-            box-sizing: border-box;
-            z-index: 100;
-            padding-bottom: 20px;
+            z-index: 110;
         }
 
         .input-wrapper {
@@ -125,18 +158,18 @@
             border-radius: 25px;
             display: flex;
             align-items: center;
-            padding: 4px 12px;
-            min-height: 42px;
-            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            padding: 0 12px;
+            height: 48px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
         .input-wrapper input {
             flex: 1;
             border: none;
             outline: none;
-            font-size: 15px;
+            padding: 8px 4px;
+            font-size: 16px;
             background: transparent;
-            padding: 6px 0;
         }
 
         .action-btn {
@@ -147,178 +180,244 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: none;
-            cursor: pointer;
+            color: white;
             flex-shrink: 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            align-self: center; /* Ensures it stays center right */
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            border: none;
+            margin-right: 4px;
         }
 
-        .hidden { display: none; }
+        .hidden { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
     </style>
 </head>
 <body>
-    
+
     <div id="app">
-        <div class="header-fixed">
-            <div class="status-bar">
-                <span id="system-time">--:--</span>
-                <div class="flex items-center gap-1.5">
-                    <i data-lucide="signal" class="w-3 h-3"></i>
-                    <i data-lucide="wifi" class="w-3 h-3"></i>
-                    <div class="flex items-center gap-0.5">
-                        <span id="battery-level" class="text-[10px] font-medium">85%</span>
-                        <i data-lucide="battery" class="w-3.5 h-3.5"></i>
-                    </div>
+        <div class="status-bar">
+            <span id="system-time">11:06 AM</span>
+            <div class="flex items-center gap-1.5">
+                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <div class="flex items-center gap-0.5">
+                    <span id="battery-level" class="text-[11px] font-bold">85%</span>
+                    <i data-lucide="battery" class="w-4 h-4"></i>
                 </div>
             </div>
-
-            <header>
-                <div class="flex items-center gap-2">
-                    <i data-lucide="arrow-left" class="w-6 h-6 cursor-pointer"></i>
-                    <img src="https://i.postimg.cc/wBJfYYqQ/image-search-1777095992446.webp" class="w-10 h-10 rounded-full object-cover">
-                    <div class="flex flex-col">
-                        <span class="font-bold text-[17px] leading-tight">Zara ✨</span>
-                        <span id="status" class="text-[12px] opacity-90">online</span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-5">
-                    <i data-lucide="video" class="w-5.5 h-5.5"></i>
-                    <i data-lucide="phone" class="w-5 h-5"></i>
-                    <i data-lucide="more-vertical" class="w-5 h-5"></i>
-                </div>
-            </header>
         </div>
 
-        <main id="chatArea" class="chat-bg no-scrollbar">
-            <div id="messages" class="space-y-1">
-                <div class="message-row row-model">
-                    <div class="bubble bubble-model">
-                        Jaan, aaj itni dair kahan laga di? Main kab se wait kar rahi thi... 🥺❤️
-                        <div class="time-stamp">10:50 PM</div>
+        <!-- HOME VIEW -->
+        <div id="home-view" class="flex flex-col h-full">
+            <div class="home-header">
+                <div class="flex justify-between items-center mb-3">
+                    <h1 class="text-xl font-bold">WhatsApp</h1>
+                    <div class="flex gap-6 items-center">
+                        <i data-lucide="camera" class="w-5.5 h-5.5"></i>
+                        <i data-lucide="search" class="w-5.5 h-5.5"></i>
+                        <i data-lucide="more-vertical" class="w-5.5 h-5.5"></i>
                     </div>
                 </div>
             </div>
-            
-            <div id="typing" class="hidden message-row row-model pt-1">
-                <div class="bubble bubble-model flex items-center gap-1 px-4 py-3">
-                   <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div>
-                   <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
-                   <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
-                </div>
-            </div>
-        </main>
-
-        <div class="input-footer">
-            <div class="input-wrapper">
-                <i data-lucide="smile" class="w-5.5 h-5.5 text-gray-500 mr-2"></i>
-                <input type="text" id="messageInput" placeholder="Message" autocomplete="off" />
-                <div class="flex items-center gap-3 text-gray-400 ml-1">
-                    <i data-lucide="paperclip" class="w-5.5 h-5.5 rotate-45 cursor-pointer"></i>
-                    <!-- Send icon inside input as fallback or visual hint -->
-                    <i id="innerSend" data-lucide="send-horizontal" class="w-5.5 h-5.5 cursor-pointer text-[#075e54] hidden"></i>
-                </div>
+            <div class="tab-bar">
+                <div class="tab w-12"><i data-lucide="users" class="w-5 h-5 mx-auto opacity-70"></i></div>
+                <div class="tab active">Chats</div>
+                <div class="tab">Status</div>
+                <div class="tab">Calls</div>
             </div>
 
-            <button class="action-btn" id="sendBtn">
-                <i id="mainIcon" data-lucide="send" class="text-white w-6 h-6 ml-1"></i>
-            </button>
+            <div id="contact-list" class="contact-list no-scrollbar"></div>
+
+            <div class="absolute bottom-40 right-6 flex flex-col gap-3">
+                 <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-gray-600 shadow-md border border-gray-100">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </div>
+                <div class="w-14 h-14 bg-[#00a884] rounded-2xl flex items-center justify-center text-white shadow-xl">
+                    <i data-lucide="message-square" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAT VIEW -->
+        <div id="chat-view" class="flex flex-col h-full hidden">
+            <header class="bg-[#075e54] text-white p-2 flex items-center justify-between shrink-0 h-[60px]">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="arrow-left" class="w-6 h-6 cursor-pointer" onclick="backToHome()"></i>
+                    <img id="chat-header-dp" src="" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex flex-col ml-1">
+                        <span id="chat-header-name" class="font-bold text-[17px] leading-tight"></span>
+                        <span id="chat-status" class="text-[12px] opacity-90">online</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 mr-1">
+                    <i data-lucide="video" class="w-5.5 h-5.5"></i>
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    <i data-lucide="more-vertical" class="w-5.5 h-5.5"></i>
+                </div>
+            </header>
+
+            <main id="chatArea" class="chat-bg no-scrollbar">
+                <div class="flex justify-center my-2">
+                    <span class="bg-[#fef3c7] text-[11px] text-gray-700 px-3 py-1 rounded shadow-sm flex items-center gap-1 uppercase tracking-wide">
+                        <i data-lucide="lock" class="w-2.5 h-2.5"></i> End-to-end encrypted
+                    </span>
+                </div>
+                <div id="messages-container" class="flex flex-col gap-1"></div>
+                <div id="typing-indicator" class="hidden flex justify-start pt-1">
+                    <div class="bubble bubble-model flex items-center gap-1 px-4 py-3">
+                       <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div>
+                       <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                       <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                    </div>
+                </div>
+            </main>
+
+            <div class="input-footer">
+                <div class="input-wrapper">
+                    <i data-lucide="smile" class="w-6 h-6 text-gray-400 cursor-pointer mr-1"></i>
+                    <input type="text" id="messageInput" placeholder="Message" autocomplete="off" />
+                    <div class="flex items-center gap-4 text-gray-400 ml-1">
+                        <i data-lucide="paperclip" class="w-5.5 h-5.5 rotate-45 cursor-pointer"></i>
+                        <!-- This icon will change to 'send' when typing -->
+                        <i id="innerSendIcon" data-lucide="camera" class="w-5.5 h-5.5 cursor-pointer" onclick="handleSendMessage()"></i>
+                    </div>
+                </div>
+                <button class="action-btn" onclick="handleSendMessage()">
+                    <i id="sendIcon" data-lucide="mic" class="w-6 h-6"></i>
+                </button>
+            </div>
         </div>
     </div>
 
     <script>
-        const input = document.getElementById("messageInput");
-        const innerSend = document.getElementById("innerSend");
-        const messages = document.getElementById("messages");
-        const typing = document.getElementById("typing");
-        const status = document.getElementById("status");
-        const chatArea = document.getElementById("chatArea");
-        const batteryText = document.getElementById("battery-level");
+        const API_URL = "https://gemini-alpha-seven.vercel.app/api/chat";
+        
+        const contacts = [
+            { id: 'zara', name: 'Zara ✨', dp: 'https://i.postimg.cc/7YpwBgTs/image-search-1777446315376.webp', lastMsg: 'Jaan kahan ho?', time: '10:50 PM', prompt: 'You are Zara, 22yo Lahore girl. Roman Urdu. Sweet & Romantic.' },
+            { id: 'ayesha', name: 'Ayesha 🌸', dp: 'https://i.postimg.cc/7PRk6gX9/image-search-1777446308611.jpg', lastMsg: 'Khana khaya?', time: '09:12 PM', prompt: 'You are Ayesha. Mature & Caring. Roman Urdu.' },
+            { id: 'sana', name: 'Sana 🔥', dp: 'https://i.postimg.cc/9f13jTr7/image-search-1777446263973.jpg', lastMsg: 'Baby miss you...', time: '08:45 PM', prompt: 'You are Sana. Fun & Bold. Roman Urdu.' },
+            { id: 'fatima', name: 'Fatima 🎀', dp: 'https://i.postimg.cc/8k7Ctk0j/image-search-1777446199672.jpg', lastMsg: 'Suno na...', time: 'Yesterday', prompt: 'You are Fatima. Shy & Traditional. Roman Urdu.' },
+            { id: 'sobia', name: 'Sobia 💎', dp: 'https://i.postimg.cc/T3MqT4Dr/image-search-1777095992446.webp', lastMsg: 'Bat suno meri.', time: 'Monday', prompt: 'You are Sobia. Possessive & Deep love. Roman Urdu.' }
+        ];
 
-        lucide.createIcons();
+        let currentContact = null;
 
-        const ZARA_PROMPT = "Context: You are Zara, a 22yo sweet girlfriend from Lahore. Speak Roman Urdu. Very romantic. Reply to: ";
-
-        // Battery Logic
-        if (navigator.getBattery) {
-            navigator.getBattery().then(battery => {
-                const updateBattery = () => {
-                    batteryText.innerText = Math.floor(battery.level * 100) + "%";
-                };
-                updateBattery();
-                battery.addEventListener('levelchange', updateBattery);
-            });
+        function init() {
+            lucide.createIcons();
+            renderContacts();
+            updateSystemInfo();
+            setInterval(updateSystemInfo, 1000);
         }
 
-        input.addEventListener("input", () => {
-            if (input.value.trim().length > 0) {
-                innerSend.classList.remove("hidden");
-            } else {
-                innerSend.classList.add("hidden");
-            }
-        });
-
-        innerSend.addEventListener("click", send);
-
-        function addMsg(text, type) {
-            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const div = document.createElement("div");
-            div.className = "message-row " + (type === "user" ? "row-user" : "row-model");
-
-            div.innerHTML = `
-                <div class="bubble ${type === "user" ? "bubble-user" : "bubble-model"}">
-                    ${text}
-                    <div class="time-stamp">
-                        ${time}
-                        ${type === "user" ? '<span class="text-[#34b7f1] font-bold text-[10px] ml-1">✓✓</span>' : ''}
+        function renderContacts() {
+            const list = document.getElementById('contact-list');
+            list.innerHTML = contacts.map(c => `
+                <div class="contact-item" onclick="openChat('${c.id}')">
+                    <div class="relative">
+                        <img src="${c.dp}" class="contact-dp" onerror="this.src='https://ui-avatars.com/api/?name=${c.name}'">
                     </div>
-                </div>`;
-
-            messages.appendChild(div);
-            setTimeout(() => {
-                chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' });
-            }, 50);
+                    <div class="flex-1 border-b border-gray-100 py-3 pr-2">
+                        <div class="flex justify-between items-center mb-0.5">
+                            <span class="font-bold text-[17px] text-gray-800">${c.name}</span>
+                            <span class="text-[12px] text-gray-500 font-medium">${c.time}</span>
+                        </div>
+                        <span class="text-[14px] text-gray-500 truncate w-64 block">${c.lastMsg}</span>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        async function send() {
-            const msgText = input.value.trim();
-            if (!msgText) return;
+        function openChat(id) {
+            currentContact = contacts.find(c => c.id === id);
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('chat-view').classList.remove('hidden');
+            document.getElementById('chat-header-name').innerText = currentContact.name;
+            document.getElementById('chat-header-dp').src = currentContact.dp;
+            document.getElementById('messages-container').innerHTML = '';
+            setTimeout(() => addMessage(currentContact.lastMsg, 'model'), 300);
+        }
 
-            input.value = "";
-            innerSend.classList.add("hidden");
-            addMsg(msgText, "user");
+        function backToHome() {
+            document.getElementById('chat-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+        }
 
-            typing.classList.remove("hidden");
-            status.innerText = "typing...";
+        function addMessage(text, role) {
+            const container = document.getElementById('messages-container');
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const div = document.createElement('div');
+            div.className = `bubble ${role === 'user' ? 'bubble-user' : 'bubble-model'}`;
+            div.innerHTML = `${text}<div class="flex justify-end items-center gap-1 mt-0.5"><span class="text-[10px] text-gray-500 uppercase">${time}</span>${role === 'user' ? '<span class="text-[#34b7f1] text-[11px] font-bold">✓✓</span>' : ''}</div>`;
+            container.appendChild(div);
+            const chatArea = document.getElementById('chatArea');
             chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' });
+        }
+
+        async function handleSendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text || !currentContact) return;
+
+            input.value = '';
+            updateIconsByState(false); // Reset to mic and camera
+            addMessage(text, 'user');
+
+            const indicator = document.getElementById('typing-indicator');
+            const status = document.getElementById('chat-status');
+            indicator.classList.remove('hidden');
+            status.innerText = 'typing...';
 
             try {
-                const apiUrl = `https://gemini-alpha-seven.vercel.app/api/chat?text=${encodeURIComponent(ZARA_PROMPT + msgText)}`;
-                const res = await fetch(apiUrl);
-                const data = await res.json();
-                const reply = data.reply || data.message || "Jaan, signals theek nahi aa rahay... ❤️";
-
-                typing.classList.add("hidden");
-                status.innerText = "online";
-                addMsg(reply, "zara");
-            } catch (e) {
-                typing.classList.add("hidden");
-                status.innerText = "online";
-                addMsg("Uff jani, signal nahi aa rahay... ❤️", "zara");
+                const systemContext = encodeURIComponent(currentContact.prompt + " Respond to: ");
+                const response = await fetch(`${API_URL}?text=${systemContext}${encodeURIComponent(text)}`);
+                const data = await response.json();
+                
+                indicator.classList.add('hidden');
+                status.innerText = 'online';
+                addMessage(data.reply || "Jaan signals sahi nahi... ❤️", 'model');
+            } catch (err) {
+                indicator.classList.add('hidden');
+                status.innerText = 'online';
+                addMessage("Uff signals chale gaye... ❤️", "model");
             }
         }
 
-        document.getElementById("sendBtn").onclick = send;
-        input.addEventListener("keypress", (e) => { if (e.key === "Enter") send(); });
+        function updateIconsByState(isTyping) {
+            const outerBtnIcon = document.getElementById('sendIcon');
+            const innerActionIcon = document.getElementById('innerSendIcon');
 
-        setInterval(() => {
-            document.getElementById("system-time").innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }, 1000);
+            if (isTyping) {
+                outerBtnIcon.setAttribute('data-lucide', 'send');
+                innerActionIcon.setAttribute('data-lucide', 'send');
+            } else {
+                outerBtnIcon.setAttribute('data-lucide', 'mic');
+                innerActionIcon.setAttribute('data-lucide', 'camera');
+            }
+            lucide.createIcons();
+        }
 
-        window.onload = () => { 
-            document.getElementById("system-time").innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            chatArea.scrollTop = chatArea.scrollHeight; 
-        };
+        function updateSystemInfo() {
+            const now = new Date();
+            const timeSpan = document.getElementById("system-time");
+            if (timeSpan) timeSpan.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            if (navigator.getBattery) {
+                navigator.getBattery().then(b => {
+                    const level = document.getElementById("battery-level");
+                    if (level) level.innerText = Math.floor(b.level * 100) + "%";
+                });
+            }
+        }
+
+        document.getElementById('messageInput').addEventListener('input', (e) => {
+            const isTyping = e.target.value.trim().length > 0;
+            updateIconsByState(isTyping);
+        });
+
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+
+        window.onload = init;
     </script>
 </body>
 </html>
